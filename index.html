@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ドッキー・プルンとピョンティ</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <h1>📖 ドッキー・プルンとピョンティ</h1>
+    <p>ページをめくって物語を楽しんでね</p>
+  </header>
+
+  <main>
+    <div class="book">
+
+      <div class="book-spine"></div>
+
+      <div class="page left-page" id="leftPage">
+        <div class="page-content" id="leftContent">
+          <p>ここから物語が始まります。</p>
+        </div>
+      </div>
+
+      <div class="page right-page" id="rightPage">
+        <div class="page-content" id="rightContent">
+        </div>
+      </div>
+
+      <div class="flip-page" id="flipPage">
+        <div class="flip-front" id="flipFront"></div>
+        <div class="flip-back" id="flipBack"></div>
+      </div>
+
+    </div>
+
+    <div class="page-info">
+      <span id="pageNumber">1 / 11</span>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" onclick="previousPage()">
+        ◀ 前のページ
+      </button>
+
+      <button id="nextBtn" onclick="nextPage()">
+        次のページ ▶
+      </button>
+    </div>
+
+    <button class="restart-btn" onclick="restartBook()">
+      ♡ 最初から読む
+    </button>
+
+  </main>
+
+  <footer>
+    <p>♡ すてきな物語の時間を ♡</p>
+  </footer>
+
+</body>
+</html>

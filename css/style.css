@@ -1,0 +1,217 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff8ed, #fce8e5);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  color: #66534b;
+  text-align: center;
+}
+
+header {
+  padding: 20px 10px;
+}
+
+header h1 {
+  color: #a97875;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #987e72;
+}
+
+.book {
+  position: relative;
+  display: flex;
+  width: min(850px, 94vw);
+  height: min(520px, 65vw);
+  min-height: 360px;
+  margin: 30px auto 15px;
+  perspective: 1800px;
+  background: #d9bba2;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 15px 30px #8b665044;
+}
+
+.book-spine {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  bottom: 10px;
+  width: 8px;
+  transform: translateX(-50%);
+  background: linear-gradient(to right, #b78e72, #ead2b9, #b78e72);
+  z-index: 5;
+}
+
+.page {
+  width: 50%;
+  height: 100%;
+  background: #fffdf8;
+  overflow: hidden;
+  border: 1px solid #eadfd1;
+}
+
+.left-page {
+  border-radius: 5px 0 0 5px;
+  box-shadow: inset -8px 0 12px #a78b7220;
+}
+
+.right-page {
+  border-radius: 0 5px 5px 0;
+  box-shadow: inset 8px 0 12px #a78b7220;
+}
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-content img {
+  display: block;
+  width: 100%;
+  max-height: 65%;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.page-content h2 {
+  color: #b47d7a;
+  font-size: clamp(17px, 2.5vw, 25px);
+}
+
+.page-content p {
+  font-size: clamp(13px, 1.8vw, 18px);
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.page-number {
+  margin-top: auto;
+  font-size: 12px;
+  color: #b5a398;
+}
+
+.flip-page {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: calc(50% - 12px);
+  height: calc(100% - 24px);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 4;
+}
+
+.flip-page.active {
+  display: block;
+  animation: turnPage 0.8s ease-in-out forwards;
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  background: #fffdf8;
+  border: 1px solid #eadfd1;
+  padding: 25px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes turnPage {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+.page-info {
+  margin: 15px;
+  font-weight: bold;
+  color: #a97875;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: #d99e9e;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #bd7d83;
+  transform: translateY(-3px);
+}
+
+button:disabled {
+  background: #d5c9c2;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.restart-btn {
+  margin-top: 20px;
+  background: #a9bba0;
+}
+
+footer {
+  padding: 20px;
+  color: #a58c7e;
+}
+
+@media (max-width: 600px) {
+  .book {
+    height: 430px;
+    min-height: 0;
+  }
+
+  .page-content {
+    padding: 10px;
+  }
+
+  .flip-front,
+  .flip-back {
+    padding: 10px;
+  }
+
+  button {
+    padding: 11px 15px;
+    font-size: 13px;
+  }
+}
